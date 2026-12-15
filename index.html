@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Tech & Business Summit - Live Press Room</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #E5E7EB; /* Soft cool gray for visual rest */
+            color: #1F2937;
+        }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E5E7EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9CA3AF;
+            border-radius: 9999px;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-slate-300">
+
+    <!-- Top Navigation / Event Header -->
+    <header class="bg-slate-800 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-500 text-slate-900 p-2 rounded-lg font-bold text-sm tracking-wider uppercase flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-slate-900 animate-pulse"></span>
+                    LIVE SUMMIT
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight">Global Tech & Business Forum</h1>
+                    <p class="text-xs text-slate-300">VIP Press & Networking Lounge</p>
+                </div>
+            </div>
+
+            <button onclick="openNotepad()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-xl transition flex items-center gap-2 border border-slate-600 shadow-sm">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span>Press Notes</span>
+                <span id="noteBadge" class="bg-emerald-500 text-slate-900 text-xs font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-grow">
+        
+        <!-- Simple, natural context banner -->
+        <div class="bg-slate-100 border border-slate-300 rounded-2xl p-4 mb-6 flex items-center gap-3 shadow-sm">
+            <div class="bg-slate-200 text-slate-700 p-2.5 rounded-xl shrink-0">
+                <i class="fa-regular fa-comments text-lg"></i>
+            </div>
+            <div>
+                <h2 class="font-semibold text-slate-800 text-sm sm:text-base">You are a business journalist at the conference.</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Choose a guest below and ask them questions about their company, products, and work.</p>
+            </div>
+        </div>
+
+        <!-- Speaker Selection Cards -->
+        <div class="mb-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Select a Keynote Speaker</p>
+            <div id="speakerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+
+        <!-- Active Interview Workspace -->
+        <div id="interviewStage" class="grid grid-cols-1 lg:grid-cols-12 gap-6 fade-in">
+            
+            <!-- Left Column: Speaker Badge & Company Profile -->
+            <div class="lg:col-span-5 bg-slate-100 border border-slate-300 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                <div class="bg-slate-800 p-6 text-white flex items-center gap-4 border-b border-slate-700">
+                    <div id="activeLogoContainer" class="w-16 h-16 rounded-2xl bg-white p-2.5 flex items-center justify-center shrink-0 shadow-md">
+                        <!-- Company SVG Logo populated via JS -->
+                    </div>
+                    <div>
+                        <span id="activeIndustry" class="inline-block bg-emerald-500/90 text-slate-950 text-xs font-bold px-2.5 py-0.5 rounded-md mb-1.5">Technology</span>
+                        <h3 id="activeName" class="text-xl font-bold leading-tight">Speaker Name</h3>
+                        <p id="activeRoleTitle" class="text-xs text-slate-300 mt-0.5">CEO & Founder</p>
+                    </div>
+                </div>
+
+                <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Company Badge</span>
+                            <span id="activeHQ" class="text-xs font-medium text-slate-700 bg-slate-200 px-2.5 py-1 rounded-lg">
+                                <i class="fa-solid fa-location-dot mr-1 text-slate-500"></i>HQ
+                            </span>
+                        </div>
+                        <p id="activeBio" class="text-sm text-slate-700 leading-relaxed">
+                            Company overview goes here.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-200/70 border border-slate-300 rounded-xl p-3.5">
+                        <span class="text-xs font-bold text-slate-700 uppercase tracking-wide block mb-1">
+                            <i class="fa-solid fa-microphone-lines mr-1.5 text-emerald-600"></i>Press Room Session
+                        </span>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Pick a topic on the right and ask <span id="inlineSpeakerName" class="font-semibold text-slate-800">the guest</span> questions about their business.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Natural Conversation & Topic Cards -->
+            <div class="lg:col-span-7 bg-slate-100 border border-slate-300 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base sm:text-lg">Interview Topics</h3>
+                            <p class="text-xs text-slate-500">Click a topic card for ideas, then ask your question out loud.</p>
+                        </div>
+                        <button onclick="nextRandomTopic()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium px-3 py-1.5 rounded-lg transition">
+                            <i class="fa-solid fa-shuffle mr-1"></i>Random Topic
+                        </button>
+                    </div>
+
+                    <!-- Topic Pills -->
+                    <div id="topicGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                        <!-- Topics injected here -->
+                    </div>
+                </div>
+
+                <!-- Interactive Question Builder / Live Microphone Prompt -->
+                <div class="bg-white border border-slate-300 rounded-xl p-4 shadow-inner">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Your Live Question</span>
+                        <span id="topicTag" class="text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">General</span>
+                    </div>
+                    
+                    <p id="promptIdea" class="text-sm text-slate-600 mb-3">
+                        Select a topic above to see key words for your interview.
+                    </p>
+
+                    <!-- Keyword chips (not rigid grammar rules, just natural vocabulary) -->
+                    <div id="keywordChips" class="flex flex-wrap gap-2 mb-4">
+                        <!-- Chips populated by JS -->
+                    </div>
+
+                    <!-- Optional student input to type their question or save a note -->
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="customQuestionInput" type="text" placeholder="Type your question or write down their answer..." 
+                            class="flex-grow bg-slate-100 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400">
+                        <button onclick="saveToNotes()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl transition shrink-0 flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Save Note</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Press Notepad Modal (Slide-over / Dialog) -->
+    <div id="notepadModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-100 border border-slate-300 rounded-2xl max-w-lg w-full p-5 shadow-xl fade-in">
+            <div class="flex items-center justify-between border-b border-slate-300 pb-3 mb-4">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-newspaper text-slate-700"></i>
+                    <h3 class="font-bold text-slate-800">Journalist Press Notes</h3>
+                </div>
+                <button onclick="closeNotepad()" class="text-slate-500 hover:text-slate-800 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <p class="text-xs text-slate-600 mb-3">Keep track of the information you discover during the summit interviews.</p>
+            
+            <div id="notesList" class="space-y-2 max-h-60 overflow-y-auto mb-4 pr-1">
+                <p class="text-xs text-slate-400 italic text-center py-6">No notes saved yet. Ask a speaker a question and save their answer!</p>
+            </div>
+
+            <div class="flex justify-between items-center pt-2 border-t border-slate-300">
+                <button onclick="clearNotes()" class="text-xs text-red-600 hover:text-red-800 font-medium">Clear all</button>
+                <button onclick="closeNotepad()" class="bg-slate-800 text-white text-xs font-medium px-4 py-2 rounded-xl hover:bg-slate-900">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (Replaces alert) -->
+    <div id="toast" class="fixed bottom-12 right-4 bg-slate-800 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <i class="fa-solid fa-check-circle text-emerald-400"></i>
+        <span id="toastMsg">Saved to press notes!</span>
+    </div>
+
+    <!-- Footer Signature -->
+    <footer class="bg-slate-300/70 border-t border-slate-300 py-3.5 px-4 mt-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 gap-1">
+            <span>Global Tech & Business Summit • Interactive Press Room</span>
+            <span class="font-semibold text-slate-800 tracking-wide">Teacher Verónica Hermida</span>
+        </div>
+    </footer>
+
+    <script>
+        // Famous, recognizable real-world Tech & Business Leaders with clean inline SVG Company Logos
+        const speakers = [
+            {
+                id: 'satya',
+                name: 'Satya Nadella',
+                company: 'Microsoft',
+                role: 'CEO, Microsoft',
+                industry: 'Tech & Cloud AI',
+                hq: 'Redmond, USA',
+                logoSvg: `<svg viewBox="0 0 24 24" class="w-full h-full"><rect x="1" y="1" width="10" height="10" fill="#F25022"/><rect x="13" y="1" width="10" height="10" fill="#7FBA00"/><rect x="1" y="13" width="10" height="10" fill="#00A4EF"/><rect x="13" y="13" width="10" height="10" fill="#FFB900"/></svg>`,
+                bio: 'Satya leads Microsoft, one of the biggest technology companies in the world, known for Windows, Office, Xbox, and Copilot AI.',
+                facts: [
+                    'We develop software, cloud services, and AI tools for businesses.',
+                    'We produce Xbox consoles and Surface laptops.',
+                    'We employ more than 220,000 people around the world.',
+                    'Millions of companies buy Microsoft 365 and Azure cloud subscriptions.',
+                    'I work at our headquarters in Redmond, Washington.'
+                ]
+            },
+            {
+                id: 'jensen',
+                name: 'Jensen Huang',
+                company: 'NVIDIA',
+                role: 'CEO & Founder, NVIDIA',
+                industry: 'AI & Semiconductors',
+                hq: 'Santa Clara, USA',
+                logoSvg: `<svg viewBox="0 0 24 24" class="w-full h-full"><rect width="24" height="24" rx="4" fill="#76B900"/><path d="M5 12c2.5-3.5 6.5-5 11-3.5-2.5 1-4.5 2.5-5.5 4.5 1.5 1.5 3.5 2 6 1-3.5 2.5-8.5 2-11.5-2z" fill="#FFFFFF"/><circle cx="13.5" cy="11.5" r="1.5" fill="#76B900"/></svg>`,
+                bio: 'Jensen is the co-founder and CEO of NVIDIA, the leading company designing powerful microchips for Artificial Intelligence and gaming.',
+                facts: [
+                    'We design AI chips and graphics cards (GPUs) for data centers and gamers.',
+                    'We do not manufacture our own chips; partners in Taiwan produce them for us.',
+                    'We export our technology to major tech companies worldwide.',
+                    'Tech giants like Google, Meta, and OpenAI buy our AI systems.',
+                    'I travel frequently to Asia and Europe to meet partners.'
+                ]
+            },
+            {
+                id: 'melanie',
+                name: 'Melanie Perkins',
+                company: 'Canva',
+                role: 'CEO & Co-Founder, Canva',
+                industry: 'Design Software',
+                hq: 'Sydney, Australia',
+                logoSvg: `<svg viewBox="0 0 24 24" class="w-full h-full"><circle cx="12" cy="12" r="11" fill="#00C4CC"/><text x="12" y="16" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="11">C</text></svg>`,
+                bio: 'Melanie co-founded Canva in Australia. Today, millions of teachers, students, and marketing teams use Canva to create designs.',
+                facts: [
+                    'We provide an easy online graphic design platform for everyone.',
+                    'We have offices in Australia, the USA, the UK, and the Philippines.',
+                    'We employ over 4,000 people across the globe.',
+                    'Over 180 million people use our platform every month.',
+                    'Many companies buy Canva Teams subscriptions for their marketing staff.'
+                ]
+            },
+            {
+                id: 'daniel',
+                name: 'Daniel Ek',
+                company: 'Spotify',
+                role: 'CEO & Co-Founder, Spotify',
+                industry: 'Music & Audio Streaming',
+                hq: 'Stockholm, Sweden',
+                logoSvg: `<svg viewBox="0 0 24 24" class="w-full h-full"><circle cx="12" cy="12" r="11" fill="#1ED760"/><path d="M6.5 9.2c3.8-1.1 8.5-.9 11.8 1.1M7.4 12.6c3.1-.9 6.9-.7 9.6.9M8.3 15.8c2.4-.7 5.3-.5 7.4.7" stroke="#191414" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>`,
+                bio: 'Daniel is the co-founder of Spotify, the Swedish audio streaming service that changed how the world listens to music and podcasts.',
+                facts: [
+                    'We provide music, podcasts, and audiobooks to over 600 million listeners.',
+                    'We operate in more than 180 countries around the world.',
+                    'We do not sell CDs; our customers buy monthly digital subscriptions.',
+                    'We employ around 9,000 engineers, designers, and music specialists.',
+                    'Our main headquarters are in Stockholm, Sweden, with big offices in New York and London.'
+                ]
+            }
+        ];
+
+        // Natural conversation topics with gap-fill press cue prompts (matching the book's target verbs without giving away the full question)
+        const topics = [
+            {
+                id: 'company',
+                title: 'Company & Location',
+                icon: 'fa-building',
+                idea: 'Ask about their company, headquarters, or international offices.',
+                keywords: ['work for', 'have', 'headquarters', 'offices'],
+                starters: [
+                    '... you work for ...?',
+                    '... your company have offices in ...?',
+                    '... you have meetings in ...?'
+                ]
+            },
+            {
+                id: 'products',
+                title: 'Products & Services',
+                icon: 'fa-box-open',
+                idea: 'Find out what their company makes, offers, or builds.',
+                keywords: ['produce', 'provide', 'develop', 'deliver'],
+                starters: [
+                    '... your company produce ...?',
+                    '... your company provide ...?',
+                    '... your team develop ...?'
+                ]
+            },
+            {
+                id: 'trade',
+                title: 'Global Trade',
+                icon: 'fa-globe',
+                idea: 'Ask if they send products abroad or buy materials from other countries.',
+                keywords: ['export', 'import', 'deliver', 'worldwide'],
+                starters: [
+                    '... your company export ...?',
+                    '... your company import ...?',
+                    '... you deliver your products to ...?'
+                ]
+            },
+            {
+                id: 'team',
+                title: 'Team & Staff',
+                icon: 'fa-users',
+                idea: 'Ask about the people who work in their company or department.',
+                keywords: ['employ', 'department', 'engineers', 'designers'],
+                starters: [
+                    '... your company employ ...?',
+                    '... your department employ ...?',
+                    '... you have a big team in ...?'
+                ]
+            },
+            {
+                id: 'customers',
+                title: 'Customers & Sales',
+                icon: 'fa-handshake',
+                idea: 'Ask who buys their products or how customers use their services.',
+                keywords: ['customers buy', 'subscriptions', 'businesses', 'students'],
+                starters: [
+                    '... your customers buy ...?',
+                    '... big companies buy ...?',
+                    '... you provide free services for ...?'
+                ]
+            },
+            {
+                id: 'routine',
+                title: 'Work & Travel',
+                icon: 'fa-plane-departure',
+                idea: 'Ask about their personal work life, travel, or daily role.',
+                keywords: ['travel', 'work in', 'have', 'every week'],
+                starters: [
+                    '... you travel to ... for conferences?',
+                    '... you work in ... every day?',
+                    '... your company have partners in ...?'
+                ]
+            }
+        ];
+
+        // Application State
+        let currentSpeaker = speakers[0];
+        let currentTopic = topics[0];
+        let savedNotes = [];
+
+        // Initialize App
+        function init() {
+            renderSpeakerCards();
+            renderTopicCards();
+            selectSpeaker(speakers[0].id);
+            selectTopic(topics[0].id);
+        }
+
+        // Render top speaker selector cards with company logos
+        function renderSpeakerCards() {
+            const grid = document.getElementById('speakerGrid');
+            grid.innerHTML = speakers.map(s => `
+                <button onclick="selectSpeaker('${s.id}')" id="card-${s.id}" 
+                    class="text-left bg-slate-100 hover:bg-white border-2 border-slate-300 rounded-2xl p-3.5 transition-all flex items-center gap-3.5 shadow-xs focus:outline-none">
+                    <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0 shadow-xs">
+                        ${s.logoSvg}
+                    </div>
+                    <div class="overflow-hidden">
+                        <h4 class="font-bold text-slate-800 text-sm truncate">${s.name}</h4>
+                        <p class="text-xs text-slate-600 font-medium truncate">${s.company}</p>
+                        <span class="inline-block text-[10px] font-semibold text-slate-500 bg-slate-200 px-2 py-0.5 rounded mt-1">${s.industry}</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // Select a speaker and update stage
+        function selectSpeaker(id) {
+            currentSpeaker = speakers.find(s => s.id === id);
+            
+            // Highlight active card
+            speakers.forEach(s => {
+                const card = document.getElementById(`card-${s.id}`);
+                if (s.id === id) {
+                    card.classList.remove('border-slate-300', 'bg-slate-100');
+                    card.classList.add('border-slate-800', 'bg-white', 'shadow-md');
+                } else {
+                    card.classList.add('border-slate-300', 'bg-slate-100');
+                    card.classList.remove('border-slate-800', 'bg-white', 'shadow-md');
+                }
+            });
+
+            // Update conference badge header with company logo and leader name
+            document.getElementById('activeLogoContainer').innerHTML = currentSpeaker.logoSvg;
+            document.getElementById('activeName').textContent = currentSpeaker.name;
+            document.getElementById('activeRoleTitle').textContent = currentSpeaker.role;
+            document.getElementById('activeIndustry').textContent = currentSpeaker.industry;
+            document.getElementById('activeHQ').innerHTML = `<i class="fa-solid fa-location-dot mr-1 text-slate-500"></i>${currentSpeaker.hq}`;
+            document.getElementById('activeBio').textContent = currentSpeaker.bio;
+            document.getElementById('inlineSpeakerName').textContent = currentSpeaker.name;
+        }
+
+        // Render topic cards
+        function renderTopicCards() {
+            const grid = document.getElementById('topicGrid');
+            grid.innerHTML = topics.map(t => `
+                <button onclick="selectTopic('${t.id}')" id="topic-${t.id}"
+                    class="text-left p-3.5 rounded-xl border border-slate-300 bg-slate-200/60 hover:bg-white transition-all flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-slate-300/80 text-slate-700 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid ${t.icon} text-sm"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-slate-800 text-sm">${t.title}</h4>
+                        <p class="text-xs text-slate-500 line-clamp-1 mt-0.5">${t.idea}</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // Select a conversation topic
+        function selectTopic(id) {
+            currentTopic = topics.find(t => t.id === id);
+
+            topics.forEach(t => {
+                const btn = document.getElementById(`topic-${t.id}`);
+                if (t.id === id) {
+                    btn.classList.remove('border-slate-300', 'bg-slate-200/60');
+                    btn.classList.add('border-slate-800', 'bg-white', 'shadow-xs');
+                } else {
+                    btn.classList.add('border-slate-300', 'bg-slate-200/60');
+                    btn.classList.remove('border-slate-800', 'bg-white', 'shadow-xs');
+                }
+            });
+
+            document.getElementById('topicTag').textContent = currentTopic.title;
+            document.getElementById('promptIdea').textContent = currentTopic.idea;
+
+            const chipsContainer = document.getElementById('keywordChips');
+            chipsContainer.innerHTML = currentTopic.keywords.map(kw => `
+                <span class="bg-slate-200 text-slate-800 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300">
+                    ${kw}
+                </span>
+            `).join('');
+        }
+
+        // Pick a random topic
+        function nextRandomTopic() {
+            const otherTopics = topics.filter(t => t.id !== currentTopic.id);
+            const random = otherTopics[Math.floor(Math.random() * otherTopics.length)];
+            selectTopic(random.id);
+        }
+
+        // Press Notes Management
+        function saveToNotes() {
+            const input = document.getElementById('customQuestionInput');
+            const text = input.value.trim();
+            if (!text) {
+                showToast('Write a question or answer first.');
+                return;
+            }
+
+            savedNotes.push({
+                speaker: currentSpeaker.name,
+                topic: currentTopic.title,
+                text: text
+            });
+
+            input.value = '';
+            updateNotesUI();
+            showToast('Saved to Press Notes!');
+        }
+
+        function updateNotesUI() {
+            const badge = document.getElementById('noteBadge');
+            const list = document.getElementById('notesList');
+
+            if (savedNotes.length > 0) {
+                badge.textContent = savedNotes.length;
+                badge.classList.remove('hidden');
+                list.innerHTML = savedNotes.map((n, idx) => `
+                    <div class="bg-white border border-slate-300 rounded-xl p-3 flex justify-between items-start gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${n.speaker} • ${n.topic}</span>
+                            <p class="text-sm text-slate-800 mt-1">${n.text}</p>
+                        </div>
+                        <button onclick="deleteNote(${idx})" class="text-slate-400 hover:text-red-500 text-xs p-1">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+            } else {
+                badge.classList.add('hidden');
+                list.innerHTML = `<p class="text-xs text-slate-400 italic text-center py-6">No notes saved yet. Ask a speaker a question and save their answer!</p>`;
+            }
+        }
+
+        function deleteNote(index) {
+            savedNotes.splice(index, 1);
+            updateNotesUI();
+        }
+
+        function clearNotes() {
+            savedNotes = [];
+            updateNotesUI();
+        }
+
+        function openNotepad() {
+            document.getElementById('notepadModal').classList.remove('hidden');
+        }
+
+        function closeNotepad() {
+            document.getElementById('notepadModal').classList.add('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Allow pressing Enter in input box
+        document.getElementById('customQuestionInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                saveToNotes();
+            }
+        });
+
+        // Start app
+        window.onload = init;
+    </script>
+</body>
+</html>
